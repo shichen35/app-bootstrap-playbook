@@ -14,7 +14,7 @@ tools/shot.sh out.png <screen> # debug screenshot (see DebugLaunch)
 
 ## Hard rules
 
-- **Commits**: one line, Conventional Commits (`type(scope): subject`). No body, no trailers, no attribution. One task per commit; tick it in `doc/dev-progress.md` in the same commit.
+- **Commits**: one line, Conventional Commits (`type(scope): subject`). No body, no trailers, no attribution. One task per commit, with its Jira key at the end of the subject; then set the issue to Done.
 - Every decision and every problem hit goes into `doc/decisions.md` (D-n / P-n); lasting trade-offs also get an ADR in `doc/adr/` (four sections, ≤ 40 lines).
 - `{{core module path}}` is pure {{Kotlin / Swift}}: no {{android.* / UIKit / SwiftUI}} imports. Everything in it has tests.
 - {{engine / state}} is touched only on its serial context ({{actor / single-threaded dispatcher}}). I/O callbacks only enqueue.
@@ -37,5 +37,5 @@ tools/shot.sh out.png <screen> # debug screenshot (see DebugLaunch)
 | What the app does (FR-n) | [doc/feature-requirements.md](doc/feature-requirements.md) |
 | Architecture | [doc/tech-spec.md](doc/tech-spec.md) |
 | Decisions | [doc/adr/README.md](doc/adr/README.md), [doc/decisions.md](doc/decisions.md) |
-| What is done / next | [doc/dev-progress.md](doc/dev-progress.md) |
+| What is done / next | Jira project KAN: `orca jira search "project = KAN AND labels = {{repo}} AND statusCategory != Done ORDER BY Rank"` |
 | Vocabulary | [CONTEXT.md](CONTEXT.md) |

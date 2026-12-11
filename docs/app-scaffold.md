@@ -1,6 +1,6 @@
 ## What it does
 
-Sets up a buildable empty project with two guardrails in place: a `CLAUDE.md` that spells out the hard rules, and a `tools/check.sh` that must pass before every commit (lint, unit tests, build, translation completeness). It also generates the task list `doc/dev-progress.md` and the decision log `doc/decisions.md`. From here on, quality depends on these two guardrails, not on the agent's memory.
+Sets up a buildable empty project with two guardrails in place: a `CLAUDE.md` that spells out the hard rules, and a `tools/check.sh` that must pass before every commit (lint, unit tests, build, translation completeness). It also creates the task list as Jira issues (project KAN, label = repo name) and the decision log `doc/decisions.md`. From here on, quality depends on these two guardrails, not on the agent's memory.
 
 ## When to reach for it
 

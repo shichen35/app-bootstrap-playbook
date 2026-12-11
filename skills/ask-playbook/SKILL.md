@@ -15,7 +15,7 @@ This is a map, not an executor. Based on where the user is now, point to the ski
 | 1 | Align on the idea | One-sentence idea, target users and what they use today, platforms and minimum OS, monetization intent, red lines | `/grilling` |
 | 2 | Research | `doc/competitors/*.md`, `doc/competitor-analysis.md`, `doc/pricing-research.md` | `/app-research` |
 | 3 | Requirements, architecture, mock | `doc/feature-requirements.md` (FR-n), `CONTEXT.md`, `doc/tech-spec.md`, `doc/adr/`, `doc/mock/ui-mock.html` | `/app-spec` |
-| 4 | Scaffold | A buildable empty project, `CLAUDE.md`, `tools/check.sh`, `doc/dev-progress.md`, `doc/decisions.md` | `/app-scaffold` |
+| 4 | Scaffold | A buildable empty project, `CLAUDE.md`, `tools/check.sh`, the tasks as Jira issues (KAN), `doc/decisions.md` | `/app-scaffold` |
 | 5 | Implementation | One commit per task, screenshot self-review at milestones | `/app-task-loop` (milestones call `/app-screenshot-review` and `/code-review`) |
 | 6 | Release | Private repo, CI, Dependabot, release checklist | `/app-repo-publish` |
 
@@ -23,7 +23,7 @@ This is a map, not an executor. Based on where the user is now, point to the ski
 
 - You already have one platform and want another: `/app-platform-port`.
 - Only need a competitor comparison or pricing: `/app-research`.
-- Resuming after a session limit: `/app-task-loop`, which continues from the first unticked task in `doc/dev-progress.md`.
+- Resuming after a session limit: `/app-task-loop`, which continues from the repo's first open KAN issue.
 - UI polish only: `/app-screenshot-review`.
 - A bug, a failing test, a slowdown: `/diagnosing-bugs`.
 - Reviewing a change: `/code-review`.
@@ -35,7 +35,7 @@ This is a map, not an executor. Based on where the user is now, point to the ski
 | Align → research → requirements and architecture | Same session | Each phase builds on the previous phase's discussion |
 | Architecture → scaffold | Clearing context is fine | Every conclusion is already written into `doc/` |
 | Verifying each competitor | Subagent | You only need the dossier it hands back |
-| Between tasks | Same session; compact it when it gets long, or start a new session | State lives in `doc/dev-progress.md` and `doc/decisions.md` and can be restored at any time |
+| Between tasks | Same session; compact it when it gets long, or start a new session | State lives in Jira (KAN), git and `doc/decisions.md` and can be restored at any time |
 | Long unattended runs | Set a scheduled wake-up at the start of `/app-task-loop` | It resumes on its own after an interruption |
 
 ## Decisions only a human can make

@@ -1,17 +1,14 @@
 #!/bin/sh
-# SessionStart: in a project with doc/dev-progress.md, tells the agent where the task list stands,
-# so a resumed, cleared or compacted session picks up at the first unchecked task.
+# SessionStart: in a playbook project (one with tools/check.sh), tells the agent where the task list is,
+# so a resumed, cleared or compacted session picks up at the first open issue.
+# shortcut: prints the query instead of running it (no network at session start); query Jira here if agents skip it.
 input=$(cat)
 cwd=$(printf '%s' "$input" | jq -r '.cwd // empty' 2>/dev/null)
 [ -n "$cwd" ] && { cd "$cwd" 2>/dev/null || exit 0; }
 root=$(git rev-parse --show-toplevel 2>/dev/null) || root=$PWD
-file="$root/doc/dev-progress.md"
-[ -f "$file" ] || exit 0
+[ -x "$root/tools/check.sh" ] || exit 0
+# The label is the repo's name, also inside a linked worktree.
+common=$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null) && root=$(dirname "$common")
 
-done_count=$(grep -cE '^[[:space:]]*[-*] \[[xX]\]' "$file")
-todo_count=$(grep -cE '^[[:space:]]*[-*] \[ \]' "$file")
-[ "$todo_count" -eq 0 ] && exit 0
-next=$(grep -m 1 -E '^[[:space:]]*[-*] \[ \]' "$file" | sed -E 's/^[[:space:]]*[-*] \[ \][[:space:]]*//')
-
-echo "doc/dev-progress.md: $done_count done, $todo_count to go. Next task: $next"
-echo "Before starting it, check git status for uncommitted work from an earlier session (app-task-loop)."
+echo "Tasks are in Jira: orca jira search \"project = KAN AND labels = $(basename "$root") AND statusCategory != Done ORDER BY Rank\""
+echo "Before starting one, check git status for uncommitted work from an earlier session (app-task-loop)."

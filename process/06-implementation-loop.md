@@ -2,11 +2,11 @@
 
 Goal: break the requirements into 15–35 tasks that can each be committed on their own, and have the agent work through the list one task at a time. Whenever work is interrupted (a session limit, a new session, a hand-off to someone else), it can pick up again from the state of the repo.
 
-For the how-to, see the [app-task-loop](../skills/app-task-loop/SKILL.md) Skill; the formats for the task list and decision log are in the [app-scaffold](../skills/app-scaffold/SKILL.md) directory.
+For the how-to, see the [app-task-loop](../skills/app-task-loop/SKILL.md) Skill; the task list lives in Jira (project KAN); its format and the decision log's are in the [app-scaffold](../skills/app-scaffold/SKILL.md) directory.
 
 ## Why one commit per task
 
-Resuming depends on two facts: the last commit and the first unchecked task. With exactly one commit per task, and the checkbox committed together with the code, the repo itself shows how far the work got. Rollbacks and reviews happen per task too.
+Resuming depends on two facts: the last commit and the first open issue. With exactly one commit per task, and the issue key in its subject, the git log shows how far the work got. Rollbacks and reviews happen per task too.
 
 ## Task order
 

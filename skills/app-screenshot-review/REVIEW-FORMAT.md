@@ -18,4 +18,4 @@ Review date: {{date}}. Based on {{N}} screenshots ({{01–NN}}) in `assets/` ({{
 ### Color  ### Typography  ### Spacing and density  ### Status presentation  ### Motion
 
 ## Implementation plan
-{{tasks in batches, each mapped to a new dev-progress entry}}
+{{tasks in batches, each mapped to a new KAN issue}}

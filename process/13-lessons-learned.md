@@ -7,7 +7,7 @@ Grouped by topic. Skim this list before starting a new project.
 - **Pipes swallow exit codes**: `check.sh | tail -1 && git commit` commits even when the checks fail. Use `set -o pipefail`, or write to a log file first and then check the exit code.
 - **Flaky time-dependent tests**: engine tests running on real time occasionally exceeded their thresholds when the CPU was busy (simulator and ads running at once), and the failures couldn't be reproduced. Use a fake clock for time-dependent tests, or leave generous margins and log the issue in the decision log.
 - **When the agent can't tap**: open screens with debug launch arguments, and explicitly hand anything that needs a tap to verify over to a human.
-- **Long sessions get interrupted**: set up a scheduled wake-up when work starts, with a prompt that resumes from the first unchecked item in dev-progress; delete the scheduled task when everything is done.
+- **Long sessions get interrupted**: set up a scheduled wake-up when work starts, with a prompt that resumes from the first open Jira issue; delete the scheduled task when everything is done.
 - **One file vs. many ADRs**: if the user wants all decisions in a single md file, use the decision log (D-n / P-n); otherwise, record long-term trade-offs in ADRs.
 
 ## iOS / Xcode

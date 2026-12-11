@@ -36,7 +36,6 @@ cd "$(dirname "$0")/.."
 tools/check-stamp.sh write
 SH
 chmod +x "$app/tools/check.sh"
-printf -- '- [x] 1. build: skeleton\n- [ ] 2. feat(core): parser\n- [ ] 3. feat(ui): list ★\n' >"$app/doc/dev-progress.md"
 echo 'fun main() {}' >"$app/src/main.kt"
 git -C "$app" init -q
 git -C "$app" -c user.name=t -c user.email=t@t commit -q --allow-empty -m init
@@ -48,7 +47,6 @@ echo '// more' >>"$app/src/main.kt"
 expect "code edited after the check is blocked" 2 "$(run_gate "$app" 'git commit -m "feat: x"')"
 "$app/tools/check.sh"
 echo '- note' >>"$app/doc/decisions.md"
-sed -i '' 's/- \[ \] 2/- [x] 2/' "$app/doc/dev-progress.md" 2>/dev/null || sed -i 's/- \[ \] 2/- [x] 2/' "$app/doc/dev-progress.md"
 expect "Markdown edited after the check still commits" 0 "$(run_gate "$app" 'git commit -m "feat: x"')"
 touch "$app/src/broken"
 "$app/tools/check.sh" 2>/dev/null
@@ -63,8 +61,8 @@ mkdir -p "$other" && git -C "$other" init -q
 expect "repos without check-stamp pass" 0 "$(run_gate "$other" 'git commit -m x')"
 
 out=$(jq -n --arg d "$app/src" '{cwd: $d}' | sh "$start")
-expect "session start names the next task" "doc/dev-progress.md: 2 done, 1 to go. Next task: 3. feat(ui): list ★" "$(echo "$out" | head -n 1)"
+expect "session start gives the task query" "Tasks are in Jira: orca jira search \"project = KAN AND labels = app AND statusCategory != Done ORDER BY Rank\"" "$(echo "$out" | head -n 1)"
 out=$(jq -n --arg d "$other" '{cwd: $d}' | sh "$start")
-expect "session start is silent without a task list" "" "$out"
+expect "session start is silent outside a playbook project" "" "$out"
 
 [ "$failures" -eq 0 ] && echo "all passed" || { echo "$failures failed"; exit 1; }

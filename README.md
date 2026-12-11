@@ -9,7 +9,7 @@ A complete, reusable process for taking an app from idea to store-ready, with an
 | [process/](process/) | 14 background docs, one per stage: why it works this way, examples, lessons learned. The skills are the source of truth for the actual steps and completion criteria | Read [00-overview](process/00-overview.md) before starting a new project; read each stage's doc when you reach that stage |
 | [skills/](skills/) | 8 skills that turn the process into instructions an agent can run directly. Each stage's output formats (`*-FORMAT.md`) and scripts live in the directory of the skill that uses them | Install as a plugin, or symlink into `~/.claude/skills/` |
 | [docs/](docs/) | One page per skill: what it does, when to reach for it, common questions, and how to tell it's working | When you are deciding whether a skill fits |
-| [hooks/](hooks/) | Plugin hooks: block `git commit` when code has changed and `tools/check.sh` has not passed since; report task list progress when a session starts | Active automatically when installed as a plugin |
+| [hooks/](hooks/) | Plugin hooks: block `git commit` when code has changed and `tools/check.sh` has not passed since; point to the Jira task query when a session starts | Active automatically when installed as a plugin |
 | [prompts/](prompts/) | Paste-ready prompts for every stage, plus prompts for resuming after an interruption, porting, review and publishing | Copy into your conversation with the agent |
 
 ## Start a new project in three steps
@@ -49,7 +49,7 @@ A complete, reusable process for taking an app from idea to store-ready, with an
 | Skill | What it does |
 |---|---|
 | [app-spec](skills/app-spec/SKILL.md) | FR requirements, glossary, tech-spec, ADRs, performance research, HTML mock |
-| [app-scaffold](skills/app-scaffold/SKILL.md) | A buildable empty project, CLAUDE.md, `tools/check.sh`, task list, decision log; ships iOS / Android scripts |
+| [app-scaffold](skills/app-scaffold/SKILL.md) | A buildable empty project, CLAUDE.md, `tools/check.sh`, task list (Jira issues), decision log; ships iOS / Android scripts |
 | [app-task-loop](skills/app-task-loop/SKILL.md) | One task per commit, a passing check before every commit, screenshot and code review at milestones, scheduled resume |
 | [app-screenshot-review](skills/app-screenshot-review/SKILL.md) | Take screenshots, review them against a checklist, fix, record the milestone |
 
@@ -62,7 +62,7 @@ Conventions: when one skill calls another, it says `Call the Skill tool with "<n
 1. **Docs first, one numbering scheme throughout**: requirements are numbered FR-n, and commits, ADRs, the decision log and every platform's implementation cite the same numbers.
 2. **Write decisions down**: every "why this way / why not that way" goes into an ADR (≤ 40 lines, four sections) or the decision log (D-n / P-n). When the agent is interrupted, someone new takes over, or work moves to another platform, the docs restore the context.
 3. **Keep pure logic apart from the platform**: the engine and business rules live in modules with no UI dependency (Kotlin `core/`, a Swift Package), with unit tests that run in seconds on a dev machine. The platform layer is thin glue.
-4. **One task, one commit**: a single-line Conventional Commit. `tools/check.sh` (lint + tests + build + localization completeness) must pass before every commit, and the same commit ticks off the task list.
+4. **One task, one commit**: a single-line Conventional Commit. `tools/check.sh` (lint + tests + build + localization completeness) must pass before every commit, and the task's Jira issue is set to Done after it.
 5. **Review your own screenshots**: at each milestone, the agent takes screenshots in the iOS Simulator / Android Emulator, reads them to find problems, fixes them before committing, and writes its findings into the decision log.
 6. **Window-only, never device**: layout adapts to the window's width and height (Android window size, iOS size class), not to the device model.
 7. **Monetization has red lines**: the Free / Pro boundary, ad placement and downgrade rules are written as ADRs. A downgrade never changes user data, never interrupts running work, and there are no scheduled upsell prompts.

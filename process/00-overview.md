@@ -45,7 +45,7 @@ Each Skill is the source of truth for how to run its stage and what "done" means
 
 ```text
 feature-requirements.md (FR-n) ──┬─▶ tech-spec.md (which FRs each layer implements)
-                                 ├─▶ dev-progress.md (each task tagged with its FR-n)
+                                 ├─▶ Jira issues (each task tagged with its FR-n)   
                                  ├─▶ commit messages / ADR / decisions.md
                                  └─▶ platform mapping table in the other platform's architecture.md
 adr/ ──▶ "Hard rules" in CLAUDE.md (each ADR's "Red lines" are copied in, so the agent sees them every time)

@@ -1,6 +1,6 @@
 ---
 name: app-scaffold
-description: Scaffold a buildable empty native app project with its guardrails - CLAUDE.md with hard rules, tools/check.sh (lint, unit tests, build that fails on warnings, localization completeness), doc/dev-progress.md task list with milestones and doc/decisions.md log - using the check and screenshot scripts bundled with this skill. Use for "scaffold the project", "create an empty project", "write CLAUDE.md", "add a check script", after the spec is approved, or when a port needs its new repo set up.
+description: Scaffold a buildable empty native app project with its guardrails - CLAUDE.md with hard rules, tools/check.sh (lint, unit tests, build that fails on warnings, localization completeness), the task list as Jira issues (project KAN) with milestones and doc/decisions.md log - using the check and screenshot scripts bundled with this skill. Use for "scaffold the project", "create an empty project", "write CLAUDE.md", "add a check script", after the spec is approved, or when a port needs its new repo set up.
 ---
 
 # Scaffold and guardrails
@@ -33,13 +33,13 @@ For iOS, also copy `shot.sh` (screenshots), `sync-strings.sh`, `check-strings.sh
 ## 3. Docs
 
 - `CLAUDE.md`: use [CLAUDE-FORMAT.md](CLAUDE-FORMAT.md). One line per hard rule, drawn from the ADR red lines and project conventions.
-- `doc/dev-progress.md`: use [DEV-PROGRESS-FORMAT.md](DEV-PROGRESS-FORMAT.md). Break the FRs and tech-spec into tasks, one commit's worth of work per line; suffix each task name with its FR-n and mark milestones with ★.
+- Tasks go into Jira project KAN, not a file: use [TASKS-FORMAT.md](TASKS-FORMAT.md). Break the FRs and tech-spec into issues, one commit's worth of work each; suffix each summary with its FR-n and label milestones `milestone`.
 - `doc/decisions.md`: use [DECISION-LOG-FORMAT.md](DECISION-LOG-FORMAT.md). D-001 records which project the scaffold follows.
 
 ## Done when
 
 - You have pasted the output of `tools/check.sh > /tmp/check.log 2>&1; echo $?` on the empty project, and the exit code is 0.
-- `CLAUDE.md`, `doc/dev-progress.md` and `doc/decisions.md` exist.
+- `CLAUDE.md` and `doc/decisions.md` exist, and `orca jira search "project = KAN AND labels = <repo> AND statusCategory != Done ORDER BY Rank"` lists the tasks in build order.
 - The first commit is `build: …`: one line, no body, no attribution.
 
 ## Pitfalls
