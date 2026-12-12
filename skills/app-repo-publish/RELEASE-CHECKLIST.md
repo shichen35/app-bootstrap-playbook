@@ -25,4 +25,4 @@
 ## Quality
 - [ ] `tools/check.sh` passes; core flows tested by hand on a real device with a Release build
 - [ ] A human has signed off every item on the decision log's "not verified" list
-- [ ] CHANGELOG / release notes
+- [ ] CHANGELOG / release notes. Android: the changelog entry includes a line `Play release notes:` followed by one fenced code block holding one element per store listing locale (`<en-US>…</en-US>`, `<zh-CN>…</zh-CN>`, Play's locale codes, at most 500 characters each), pasted whole into Play Console's release notes box. Example: the versionCode 18 entry in gps-go's `doc/release/changelog.md`
