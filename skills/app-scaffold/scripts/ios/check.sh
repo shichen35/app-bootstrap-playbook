@@ -1,12 +1,15 @@
 #!/bin/zsh
-# Lint, package tests, an app build that fails on any warning in our sources, and the String
-# Catalog check. Run before every commit and look at the exit code.
+# Secret scan, lint, package tests, an app build that fails on any warning in our sources, and the
+# String Catalog check. Run before every commit and look at the exit code.
 # Set APP (scheme and project name) and KIT (local Swift package path) for your project.
 set -euo pipefail
 root=${0:A:h:h}
 APP=${APP:-MyApp}
 KIT=${KIT:-Packages/MyAppKit}
 cd "$root"
+
+echo "== secrets"
+tools/check-secrets.sh
 
 echo "== swift format lint"
 xcrun swift-format lint --strict --recursive --parallel "$APP" ${APP}Widget(N) "$KIT/Sources" "$KIT/Tests" "$KIT/Package.swift" tools/*.swift(N)

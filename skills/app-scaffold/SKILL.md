@@ -1,6 +1,6 @@
 ---
 name: app-scaffold
-description: Scaffold a buildable empty native app project with its guardrails - CLAUDE.md with hard rules, tools/check.sh (lint, unit tests, build that fails on warnings, localization completeness), the task list as Jira issues (project KAN) with milestones and doc/decisions.md log - using the check and screenshot scripts bundled with this skill. Use for "scaffold the project", "create an empty project", "write CLAUDE.md", "add a check script", after the spec is approved, or when a port needs its new repo set up.
+description: Scaffold a buildable empty native app project with its guardrails - CLAUDE.md with hard rules, tools/check.sh (secret scan, lint, unit tests, build that fails on warnings, localization completeness), the task list as Jira issues (project KAN) with milestones and doc/decisions.md log - using the check and screenshot scripts bundled with this skill. Use for "scaffold the project", "create an empty project", "write CLAUDE.md", "add a check script", after the spec is approved, or when a port needs its new repo set up.
 ---
 
 # Scaffold and guardrails
@@ -19,7 +19,7 @@ Read `doc/feature-requirements.md`, `doc/tech-spec.md` and `doc/adr/README.md` f
 
 ## 2. Check script `tools/check.sh`
 
-Copy `scripts/<platform>/` from this skill's directory into the project's `tools/`, and hardcode defaults such as `APP` and `KIT` at the top. Also copy `scripts/common/check-stamp.sh`: as its last step, a passing `check.sh` calls it to record a fingerprint, and the pre-commit hook only lets a commit through when that fingerprint matches. See [scripts/README.md](scripts/README.md) for what each script does and its parameters.
+Copy `scripts/<platform>/` from this skill's directory into the project's `tools/`, and hardcode defaults such as `APP` and `KIT` at the top. Also copy `scripts/common/check-secrets.sh`: it is the first step of `check.sh` and fails when gitleaks (`brew install gitleaks`) finds a secret in the uncommitted changes or in the commits not pushed yet; a false positive goes in `.gitleaksignore`. And copy `scripts/common/check-stamp.sh`: as its last step, a passing `check.sh` calls it to record a fingerprint, and the pre-commit hook only lets a commit through when that fingerprint matches. See [scripts/README.md](scripts/README.md) for what each script does and its parameters.
 
 | Step | Android | iOS |
 |---|---|---|

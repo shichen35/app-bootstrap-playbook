@@ -6,7 +6,7 @@
 
 ```bash
 {{build command}}
-tools/check.sh                 # lint + unit tests + build + localization, before every commit
+tools/check.sh                 # secret scan + lint + unit tests + build + localization, before every commit
 {{command to test a single class / the package}}
 {{on-device test command}}
 tools/shot.sh out.png <screen> # debug screenshot (see DebugLaunch)

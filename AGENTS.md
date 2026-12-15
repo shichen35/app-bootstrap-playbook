@@ -38,7 +38,7 @@ When you add, remove or rename a skill, or change its behavior, update all of th
 4. `docs/<name>.md`.
 5. `agents/openai.yaml`.
 
-If you change a hook or `check-stamp.sh`, run `tests/hooks.test.sh`.
+If you change a hook or `check-stamp.sh`, run `tests/hooks.test.sh`. If you change `check-secrets.sh`, run `tests/check-secrets.test.sh`.
 
 Before committing, run:
 

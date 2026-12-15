@@ -1,10 +1,12 @@
 #!/bin/bash
-# Lint + unit tests, then the lint findings that are not UnusedResources. Run before every commit.
+# Secret scan, lint + unit tests, then the lint findings that are not UnusedResources. Run before
+# every commit.
 # MODULE defaults to :app.
 set -eo pipefail
 cd "$(dirname "$0")/.."
 MODULE=${MODULE:-:app}
 dir=${MODULE#:}
+tools/check-secrets.sh
 ./gradlew "$MODULE:lintDebug" "$MODULE:testDebugUnitTest" -q 2>&1 | { grep -v '^w: \|Wrote .* report' || true; }
 python3 - "$dir/build/reports/lint-results-debug.sarif" <<'PY'
 import json, sys
