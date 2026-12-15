@@ -34,10 +34,15 @@ echo "token = \"$token\"" >new.txt
 expect "untracked secret fails" 1
 git add new.txt
 expect "staged secret fails" 1
+echo "clean" >new.txt
+expect "staged secret edited away in working tree still fails" 1
 git reset -q
 rm new.txt
 echo "token = \"$token\"" >>a.txt
 expect "unstaged secret fails" 1
+echo "a.txt:github-pat:2" >.gitleaksignore
+expect ".gitleaksignore accepts an uncommitted finding" 0
+rm .gitleaksignore
 commit leak
 expect "secret in history fails without origin/main" 1
 git update-ref refs/remotes/origin/main HEAD~1

@@ -16,19 +16,25 @@ scan() {
     }
 }
 
-# Every change against HEAD at once, untracked files included: stage it all in a scratch index, as
-# check-stamp.sh does, so the real index is untouched.
+# Scan the real staged index first so an unstaged working-tree edit cannot mask a staged secret.
+what="the staged changes"
+scan --pre-commit --staged
+
+# Every working-tree change against HEAD at once, untracked files included: stage it all in a
+# scratch index, as check-stamp.sh does, so the real index is untouched.
 what="the uncommitted changes"
 index=$(mktemp)
 trap 'rm -f "$index"' EXIT
 cp "$(git rev-parse --git-dir)/index" "$index" 2>/dev/null || rm -f "$index"
 GIT_INDEX_FILE=$index git add -A
-GIT_INDEX_FILE=$index scan --pre-commit --staged
+(export GIT_INDEX_FILE="$index"; scan --pre-commit --staged)
 
-if git rev-parse -q --verify origin/main >/dev/null; then
-    what="the commits not on origin/main"
-    scan --log-opts=origin/main..HEAD
-elif git rev-parse -q --verify HEAD >/dev/null; then
-    what="the history"
-    scan
+if git rev-parse -q --verify HEAD >/dev/null; then
+    if git rev-parse -q --verify origin/main >/dev/null; then
+        what="the commits not on origin/main"
+        scan --log-opts=origin/main..HEAD
+    else
+        what="the history"
+        scan
+    fi
 fi

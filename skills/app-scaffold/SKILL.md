@@ -23,6 +23,7 @@ Copy `scripts/<platform>/` from this skill's directory into the project's `tools
 
 | Step | Android | iOS |
 |---|---|---|
+| Secrets | `tools/check-secrets.sh` (gitleaks over uncommitted changes and unpushed commits) | Same |
 | Format / lint | `:app:lintDebug`; fail if anything remains after filtering out `UnusedResources` | `swift format lint --strict` |
 | Unit tests | `:app:testDebugUnitTest` | `swift test --package-path Packages/<Kit>` |
 | Build | Already built by lint | `xcodebuild … build`, plus a scan of this repo's sources for `warning:` |
