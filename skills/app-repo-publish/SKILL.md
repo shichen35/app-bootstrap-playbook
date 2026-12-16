@@ -39,7 +39,7 @@ Push only `main`; keep the backup branch local.
 
 ## Extras (when the user wants them)
 
-- `.github/dependabot.yml`: `gradle` or `swift` ecosystem, daily, with the user as assignee.
+- `.github/dependabot.yml`: `gradle` or `swift` ecosystem, daily. Every entry, including `github-actions`, lists the user under `assignees`; an entry without it opens PRs assigned to nobody.
 - `.github/workflows/ci.yml`: build and run unit tests on pushes to main and on PRs; include the toolchain version and the lockfile in the cache key.
 - `.github/ISSUE_TEMPLATE/` and `PULL_REQUEST_TEMPLATE.md` (what changed, how it was tested, checklist).
 - A "Before release" section in the README; copy [RELEASE-CHECKLIST.md](RELEASE-CHECKLIST.md) to `doc/release-checklist.md`.
